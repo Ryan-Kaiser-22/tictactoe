@@ -1,0 +1,85 @@
+:root {
+    --alien-green: #00ff41; /* Classic Matrix/Alien Green */
+    --deep-void: #0a0a12;
+    --nebula-purple: #2d004d;
+}
+
+body {
+    background-color: var(--deep-void);
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px);
+    background-size: 550px 550px, 350px 350px;
+    color: var(--alien-green);
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+h1 {
+    text-shadow: 0 0 10px var(--alien-green);
+    margin-bottom: 10px;
+}
+
+#status {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    height: 1.5rem;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-gap: 10px;
+    background: var(--nebula-purple);
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+    border: 1px solid var(--alien-green);
+}
+
+.cell {
+    width: 100px;
+    height: 100px;
+    background-color: var(--deep-void);
+    border: 1px solid var(--alien-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 8px var(--alien-green);
+}
+
+.cell:hover {
+    background-color: var(--nebula-purple);
+    box-shadow: inset 0 0 15px var(--alien-green);
+}
+
+/* Styling for X and O to look different */
+.cell:contains("X") { color: #ff00ff; text-shadow: 0 0 10px #ff00ff; }
+
+button {
+    margin-top: 30px;
+    background: transparent;
+    color: var(--alien-green);
+    border: 1px solid var(--alien-green);
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: var(--alien-green);
+    color: var(--deep-void);
+    box-shadow: 0 0 15px var(--alien-green);
+}
+     
