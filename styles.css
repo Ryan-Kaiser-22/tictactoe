@@ -1,5 +1,5 @@
 :root {
-    --alien-green: #00ff41; /* Classic Matrix/Alien Green */
+    --alien-green: #00ff41;
     --deep-void: #0a0a12;
     --nebula-purple: #2d004d;
 }
@@ -20,6 +20,7 @@ body {
     margin: 0;
     text-transform: uppercase;
     letter-spacing: 2px;
+    animation: starDrift 100s linear infinite;
 }
 
 h1 {
@@ -63,7 +64,6 @@ h1 {
     box-shadow: inset 0 0 15px var(--alien-green);
 }
 
-/* Styling for X and O to look different */
 .cell:contains("X") { color: #ff00ff; text-shadow: 0 0 10px #ff00ff; }
 
 button {
@@ -82,4 +82,9 @@ button:hover {
     color: var(--deep-void);
     box-shadow: 0 0 15px var(--alien-green);
 }
-     
+
+@keyframes starDrift {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 550px 1100px, 350px 700px; }
+}
+

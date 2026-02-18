@@ -1,4 +1,4 @@
-// 1. The Gameboard Module (IIFE - we only need one)
+//Gameboard Module IIFE
 const Gameboard = (() => {
     let board = ["", "", "", "", "", "", "", "", ""];
 
@@ -18,14 +18,14 @@ const Gameboard = (() => {
     return { getBoard, setField, reset };
 })();
 
-// 2. Player Factory
+//Player Factory
 const Player = (sign) => {
     this.sign = sign;
     const getSign = () => sign;
     return { getSign };
 };
 
-// 3. Game Controller Module
+//Game Controller Module
 const GameController = (() => {
     const playerX = Player("⏃"); 
 const playerO = Player("⍎"); 
@@ -43,7 +43,7 @@ const playerO = Player("⍎");
             updateStatus(`Player ${currentSign} Wins!`);
         } else if (round === 9) {
             isGameOver = true;
-            updateStatus("It's a Draw!");
+            updateStatus("⍎ Tie! ⏃");
         } else {
             round++;
             updateStatus(`Player ${round % 2 === 1 ? "X" : "O"}'s Turn`);
@@ -53,9 +53,9 @@ const playerO = Player("⍎");
 
     const checkWinner = () => {
         const winConditions = [
-            [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
-            [0, 3, 6], [1, 4, 7], [2, 5, 8], // Columns
-            [0, 4, 8], [2, 4, 6]             // Diagonals
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], 
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], 
+            [0, 4, 8], [2, 4, 6]             
         ];
         const board = Gameboard.getBoard();
         return winConditions.some(condition => {
@@ -88,6 +88,5 @@ const playerO = Player("⍎");
     return { render, resetGame };
 })();
 
-// Initialize
 GameController.render();
 document.getElementById("reset").addEventListener("click", GameController.resetGame);
