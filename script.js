@@ -1,54 +1,36 @@
-//Gameboard Module IIFE
+// 1. Gameboard Module
 const Gameboard = (() => {
     let board = ["", "", "", "", "", "", "", "", ""];
-
     const getBoard = () => board;
-
     const setField = (index, sign) => {
-        if (index > board.length || board[index] !== "") return;
+        if (index >= board.length || board[index] !== "") return;
         board[index] = sign;
     };
-
-    const reset = () => {
-        for (let i = 0; i < board.length; i++) {
-            board[i] = "";
-        }
-    };
-
+    const reset = () => board.fill("");
     return { getBoard, setField, reset };
 })();
 
-//Player Factory
+// 2. Player Factory
 const Player = (sign) => {
-    this.sign = sign;
-    const getSign = () => sign;
-    return { getSign };
+    return { getSign: () => sign };
 };
 
-//Game Controller Module
+// 3. Game Controller Module
 const GameController = (() => {
     const playerX = Player("⏃"); 
-const playerO = Player("⍎"); 
+    const playerO = Player("⍎"); 
     let round = 1;
     let isGameOver = false;
 
-    const playRound = (fieldIndex) => {
-        if (isGameOver || Gameboard.getBoard()[fieldIndex] !== "") return;
+    const getCurrentPlayerName = () => {
+        const nameX = document.getElementById("p1-name").value || "ARCHON";
+        const nameO = document.getElementById("p2-name").value || "XENOS";
+        return round % 2 === 1 ? nameX : nameO;
+    };
 
-        const currentSign = round % 2 === 1 ? playerX.getSign() : playerO.getSign();
-        Gameboard.setField(fieldIndex, currentSign);
-        
-        if (checkWinner()) {
-            isGameOver = true;
-            updateStatus(`Player ${currentSign} Wins!`);
-        } else if (round === 9) {
-            isGameOver = true;
-            updateStatus("⍎ Tie! ⏃");
-        } else {
-            round++;
-            updateStatus(`Player ${round % 2 === 1 ? "⏃" : "⍎"}'s Turn`);
-        }
-        render();
+    const updateStatus = (msg) => {
+        const statusElement = document.getElementById("status");
+        if (statusElement) statusElement.textContent = msg;
     };
 
     const checkWinner = () => {
@@ -63,30 +45,59 @@ const playerO = Player("⍎");
         });
     };
 
-    const updateStatus = (msg) => document.getElementById("status").textContent = msg;
-
     const render = () => {
         const boardDiv = document.getElementById("board");
+        if (!boardDiv) return;
         boardDiv.innerHTML = "";
         Gameboard.getBoard().forEach((val, index) => {
             const cell = document.createElement("div");
             cell.classList.add("cell");
+            // Alien Colors
+            if (val === "⏃") cell.style.color = "#ff00ff"; 
+            if (val === "⍎") cell.style.color = "var(--alien-green)"; 
+            
             cell.textContent = val;
             cell.addEventListener("click", () => playRound(index));
             boardDiv.appendChild(cell);
         });
     };
 
+    const playRound = (fieldIndex) => {
+        if (isGameOver || Gameboard.getBoard()[fieldIndex] !== "") return;
+
+        const currentSign = round % 2 === 1 ? playerX.getSign() : playerO.getSign();
+        Gameboard.setField(fieldIndex, currentSign);
+        
+        if (checkWinner()) {
+            isGameOver = true;
+            updateStatus(`${getCurrentPlayerName()} (${currentSign}) DOMINATES!`);
+        } else if (round === 9) {
+            isGameOver = true;
+            updateStatus("⍎ STALEMATE ⏃");
+        } else {
+            round++;
+            updateStatus(`${getCurrentPlayerName()}'S TURN`);
+        }
+        render();
+    };
+
     const resetGame = () => {
         Gameboard.reset();
         round = 1;
         isGameOver = false;
-        updateStatus("Player ⏃'s Turn");
         render();
+        updateStatus(`${getCurrentPlayerName()}'S TURN`);
     };
 
-    return { render, resetGame };
+    // Return everything the outside world needs
+    return { render, resetGame, updateStatus }; 
 })();
 
+// 4. Initial Global Execution
+// These run once when the script loads
+GameController.updateStatus("ARCHON'S TURN");
 GameController.render();
-document.getElementById("reset").addEventListener("click", GameController.resetGame);
+
+document.getElementById("reset").addEventListener("click", () => {
+    GameController.resetGame();
+});

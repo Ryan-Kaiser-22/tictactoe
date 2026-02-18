@@ -7,44 +7,41 @@
 body {
     background-color: var(--deep-void);
     background-image: 
-        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
-        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px);
-    background-size: 550px 550px, 350px 350px;
+        radial-gradient(var(--alien-green), rgba(0, 255, 65, 0.2) 1px, transparent 30px),
+        radial-gradient(var(--nebula-purple), rgba(45, 0, 77, 0.5) 1.5px, transparent 40px),
+        radial-gradient(rgba(0, 255, 65, 0.4) 1px, transparent 10px),
+        radial-gradient(white, rgba(255, 255, 255, 0.1) 1px, transparent 20px);
+    background-size: 350px 350px, 400px 400px, 250px 250px, 500px 500px;
     color: var(--alien-green);
     font-family: 'Courier New', Courier, monospace;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: 100vh;
+    min-height: 100vh;
     margin: 0;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    animation: starDrift 100s linear infinite;
+    overflow: hidden;
+    animation: starDrift 120s linear infinite;
 }
 
-h1 {
-    text-shadow: 0 0 10px var(--alien-green);
-    margin-bottom: 10px;
-}
-
-#status {
-    margin-bottom: 20px;
-    font-size: 1.2rem;
-    height: 1.5rem;
+.game-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
 }
 
 .board {
     display: grid;
     grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
     grid-gap: 10px;
     background: var(--nebula-purple);
     padding: 10px;
-    border-radius: 8px;
+    border: 1px solid var(--alien-green);
     box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
-    border: 1px solid var(--alien-green);
     animation: powerPulse 4s ease-in-out infinite;
-    border: 1px solid var(--alien-green);
 }
 
 .cell {
@@ -57,56 +54,93 @@ h1 {
     justify-content: center;
     font-size: 2.5rem;
     cursor: pointer;
-    transition: all 0.3s ease;
-    text-shadow: 0 0 8px var(--alien-green);
-}
-
-.cell:hover {
-    background-color: var(--nebula-purple);
-    box-shadow: inset 0 0 15px var(--alien-green);
-}
-
-.cell:contains("X") { color: #ff00ff; text-shadow: 0 0 10px #ff00ff; }
-
-button {
-    margin-top: 30px;
-    background: transparent;
-    color: var(--alien-green);
-    border: 1px solid var(--alien-green);
-    padding: 10px 20px;
-    cursor: pointer;
-    font-family: inherit;
     transition: 0.3s;
 }
 
+button {
+    margin-top: 30px;
+    background-color: var(--nebula-purple);
+    color: var(--alien-green);
+    border: 2px solid var(--alien-green);
+    padding: 12px 28px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+    border-radius: 4px;
+}
+
 button:hover {
-    background: var(--alien-green);
+    background-color: var(--alien-green);
     color: var(--deep-void);
-    box-shadow: 0 0 15px var(--alien-green);
+    box-shadow: 0 0 25px var(--alien-green);
+    transform: scale(1.05); 
+}
+
+button:active {
+    transform: scale(0.95); 
+}
+
+.player-input-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    background: rgba(45, 0, 77, 0.4); 
+    border: 1px solid var(--alien-green); 
+    border-radius: 4px;
+    animation: inputPulse 3s infinite ease-in-out;
+}
+
+.player-input-card label {
+    font-size: 0.7rem;
+    color: var(--alien-green);
+    text-shadow: 0 0 5px var(--alien-green);
+}
+
+.player-input-card input {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--alien-green);
+    color: #fff;
+    font-family: inherit;
+    text-align: center;
+    width: 120px;
+    outline: none;
+    transition: 0.3s;
+    text-shadow: 0 0 5px #fff;
+}
+
+.player-input-card input:focus {
+    border-bottom-color: #ff00ff;
+    text-shadow: 0 0 8px #ff00ff;
+}
+
+@keyframes inputPulse {
+    0% {
+        box-shadow: 0 0 5px rgba(0, 255, 65, 0.2);
+        border-color: rgba(0, 255, 65, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
+        border-color: rgba(0, 255, 65, 1);
+    }
+    100% {
+        box-shadow: 0 0 5px rgba(0, 255, 65, 0.2);
+        border-color: rgba(0, 255, 65, 0.4);
+    }
 }
 
 @keyframes starDrift {
-    from { background-position: 0 0, 0 0; }
-    to { background-position: 550px 1100px, 350px 700px; }
+    from { 
+        background-position: 0 0, 0 0, 0 0, 0 0; 
+    }
+    to { 
+        background-position: 350px 700px, -400px 800px, 250px 500px, 500px 1000px; 
+    }
 }
-
-@keyframes powerPulse {
-    0% { box-shadow: 0 0 15px rgba(0, 255, 65, 0.2); }
-    50% { box-shadow: 0 0 40px rgba(0, 255, 65, 0.6); }
-    100% { box-shadow: 0 0 15px rgba(0, 255, 65, 0.2); }
-}
-
-@keyframes textFlicker {
-    0% { opacity: 1; }
-    2% { opacity: 0.4; }
-    4% { opacity: 1; }
-    19% { opacity: 1; }
-    20% { opacity: 0.8; }
-    21% { opacity: 1; }
-    100% { opacity: 1; }
-}
-
-#status {
-    animation: textFlicker 3s linear infinite;
-}
-
+@keyframes powerPulse { 50% { box-shadow: 0 0 40px var(--alien-green); } }
