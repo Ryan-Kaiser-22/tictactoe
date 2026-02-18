@@ -1,4 +1,4 @@
-// 1. Gameboard Module
+//Gameboard
 const Gameboard = (() => {
     let board = ["", "", "", "", "", "", "", "", ""];
     const getBoard = () => board;
@@ -10,12 +10,12 @@ const Gameboard = (() => {
     return { getBoard, setField, reset };
 })();
 
-// 2. Player Factory
+//Player Factory
 const Player = (sign) => {
     return { getSign: () => sign };
 };
 
-// 3. Game Controller Module
+//Game Controller 
 const GameController = (() => {
     const playerX = Player("⏃"); 
     const playerO = Player("⍎"); 
@@ -52,7 +52,6 @@ const GameController = (() => {
         Gameboard.getBoard().forEach((val, index) => {
             const cell = document.createElement("div");
             cell.classList.add("cell");
-            // Alien Colors
             if (val === "⏃") cell.style.color = "#ff00ff"; 
             if (val === "⍎") cell.style.color = "var(--alien-green)"; 
             
@@ -89,12 +88,9 @@ const GameController = (() => {
         updateStatus(`${getCurrentPlayerName()}'S TURN`);
     };
 
-    // Return everything the outside world needs
     return { render, resetGame, updateStatus }; 
 })();
 
-// 4. Initial Global Execution
-// These run once when the script loads
 GameController.updateStatus("ARCHON'S TURN");
 GameController.render();
 
