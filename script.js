@@ -46,7 +46,7 @@ const playerO = Player("⍎");
             updateStatus("⍎ Tie! ⏃");
         } else {
             round++;
-            updateStatus(`Player ${round % 2 === 1 ? "X" : "O"}'s Turn`);
+            updateStatus(`Player ${round % 2 === 1 ? "⏃" : "⍎"}'s Turn`);
         }
         render();
     };
@@ -81,7 +81,7 @@ const playerO = Player("⍎");
         Gameboard.reset();
         round = 1;
         isGameOver = false;
-        updateStatus("Player X's Turn");
+        updateStatus("Player ⏃'s Turn");
         render();
     };
 
